@@ -1,0 +1,17 @@
+# vyges-magic build pin — the source of truth for what we build.
+#
+# Magic is git-versioned (continuous, periodic tags), so we pin a release tag and
+# build HEADLESS (--without-x): batch DRC / extract / GDS via `magic -dnull -noconsole`.
+upstream:
+  source: https://github.com/RTimothyEdwards/magic
+  ref: "8.3.675"                                       # latest release tag; commit resolved at build
+  commit: ""
+  updated_at: "2026-07-17T00:00:00Z"
+
+license:
+  spdx: "MIT-style (magic)"                             # shipped with the bundle as LICENSE.magic
+
+build:
+  base_image: ubuntu:24.04
+  x: none                                               # HEADLESS — --without-x (batch -dnull)
+  configure: "--without-x"

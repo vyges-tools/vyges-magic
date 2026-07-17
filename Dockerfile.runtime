@@ -1,0 +1,15 @@
+FROM ubuntu:24.04
+ARG BUNDLE_DIR
+ARG VERSION=dev
+RUN apt-get update && apt-get install -y --no-install-recommends \
+      tcl8.6 tk8.6 tcsh m4 libstdc++6 zlib1g \
+ && rm -rf /var/lib/apt/lists/*
+COPY ${BUNDLE_DIR} /opt/vyges-magic
+ENV PATH=/opt/vyges-magic/bin:$PATH \
+    CAD_ROOT=/opt/vyges-magic/lib
+RUN echo "quit -noprompt" | magic -dnull -noconsole >/dev/null 2>&1 || magic --version || true
+LABEL org.opencontainers.image.title="vyges-magic" \
+      org.opencontainers.image.source="https://github.com/vyges-tools/vyges-magic" \
+      org.opencontainers.image.description="Headless magic (layout/DRC/PEX), pinned + reproducibly built by Vyges." \
+      com.vyges.tool="magic" com.vyges.tool.version="${VERSION}" \
+      com.vyges.tool.kind="backing-tool" com.vyges.tool.headless="true" com.vyges.tool.invoke="magic"

@@ -1,0 +1,6 @@
+vyges-magic
+Copyright 2026 Vyges (https://vyges.com)
+
+Repository tooling is Apache-2.0 (LICENSE). CI clones magic at the pinned ref and
+BUILDS it headless (--without-x). The built artifact is magic (MIT-style license),
+shipped as LICENSE.magic. magic: https://github.com/RTimothyEdwards/magic
