@@ -12,8 +12,8 @@ relocatable `tar.gz` and a slim container. **Multi-arch (linux/amd64 + linux/arm
 ## Use it
 
 ```sh
-tar xzf vyges-magic-8.3.675-g<short>-linux-x86_64.tar.gz
-source vyges-magic-8.3.675-g<short>/env.sh    # PATH + CAD_ROOT
+tar xzf vyges-magic-8.3.688-g<short>-linux-x86_64.tar.gz
+source vyges-magic-8.3.688-g<short>/env.sh    # PATH + CAD_ROOT
 echo 'quit -noprompt' | magic -dnull -noconsole
 # container:
 docker run --rm ghcr.io/vyges-tools/vyges-magic:latest magic --version

@@ -4,9 +4,9 @@
 # build HEADLESS (--without-x): batch DRC / extract / GDS via `magic -dnull -noconsole`.
 upstream:
   source: https://github.com/RTimothyEdwards/magic
-  ref: "8.3.675"                                       # latest release tag; commit resolved at build
+  ref: "8.3.688"                                       # latest release tag; commit resolved at build
   commit: ""
-  updated_at: "2026-07-17T00:00:00Z"
+  updated_at: "2026-10-29T01:23:50Z"
 
 license:
   spdx: "MIT-style (magic)"                             # shipped with the bundle as LICENSE.magic
